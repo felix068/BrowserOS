@@ -60,6 +60,10 @@ index 0000000000000..80e988de4d595
 +  modelConfig?: {
 +    contextWindow: number;
 +    temperature: number;
++    top_p?: number | null;
++    top_k?: number | null;
++    frequency_penalty?: number | null;
++    presence_penalty?: number | null;
 +  };
 +  
 +  createdAt: string;
@@ -77,6 +81,10 @@ index 0000000000000..80e988de4d595
 +  modelConfig: {
 +    contextWindow: number;
 +    temperature: number;
++    top_p?: number | null;
++    top_k?: number | null;
++    frequency_penalty?: number | null;
++    presence_penalty?: number | null;
 +  };
 +}
 +
@@ -265,7 +273,27 @@ index 0000000000000..80e988de4d595
 +        type: Number,
 +        value: 0.7,
 +      },
-+      
++
++      dialogTopP_: {
++        type: Number,
++        value: null,
++      },
++
++      dialogTopK_: {
++        type: Number,
++        value: null,
++      },
++
++      dialogFrequencyPenalty_: {
++        type: Number,
++        value: null,
++      },
++
++      dialogPresencePenalty_: {
++        type: Number,
++        value: null,
++      },
++
 +      isTestingConnection_: {
 +        type: Boolean,
 +        value: false,
@@ -311,6 +339,10 @@ index 0000000000000..80e988de4d595
 +  private declare dialogSupportsImages_: boolean;
 +  private declare dialogContextWindow_: number;
 +  private declare dialogTemperature_: number;
++  private declare dialogTopP_: number | null;
++  private declare dialogTopK_: number | null;
++  private declare dialogFrequencyPenalty_: number | null;
++  private declare dialogPresencePenalty_: number | null;
 +  private declare isTestingConnection_: boolean;
 +  private declare filteredModelSuggestions_: string[];
 +  private declare showModelDropdown_: boolean;
@@ -435,7 +467,11 @@ index 0000000000000..80e988de4d595
 +      this.set('dialogSupportsImages_', true);
 +      this.set('dialogContextWindow_', 128000);
 +      this.set('dialogTemperature_', 0.7);
-+      
++      this.set('dialogTopP_', null);
++      this.set('dialogTopK_', null);
++      this.set('dialogFrequencyPenalty_', null);
++      this.set('dialogPresencePenalty_', null);
++
 +      // Apply defaults for the selected type and update model suggestions
 +      this.onProviderTypeChange_();
 +      this.updateModelSuggestions_();
@@ -467,7 +503,11 @@ index 0000000000000..80e988de4d595
 +    this.set('dialogSupportsImages_', provider.capabilities?.supportsImages || false);
 +    this.set('dialogContextWindow_', provider.modelConfig?.contextWindow || 128000);
 +    this.set('dialogTemperature_', provider.modelConfig?.temperature || 0.7);
-+    
++    this.set('dialogTopP_', provider.modelConfig?.top_p ?? null);
++    this.set('dialogTopK_', provider.modelConfig?.top_k ?? null);
++    this.set('dialogFrequencyPenalty_', provider.modelConfig?.frequency_penalty ?? null);
++    this.set('dialogPresencePenalty_', provider.modelConfig?.presence_penalty ?? null);
++
 +    // Reset dropdown state
 +    this.set('showModelDropdown_', false);
 +    this.set('selectedSuggestionIndex_', -1);
@@ -810,6 +850,10 @@ index 0000000000000..80e988de4d595
 +          modelConfig: {
 +            contextWindow: this.dialogContextWindow_,
 +            temperature: this.dialogTemperature_,
++            ...(this.dialogTopP_ !== null && this.dialogTopP_ !== undefined && this.dialogTopP_ !== '' ? { top_p: this.dialogTopP_ } : {}),
++            ...(this.dialogTopK_ !== null && this.dialogTopK_ !== undefined && this.dialogTopK_ !== '' ? { top_k: this.dialogTopK_ } : {}),
++            ...(this.dialogFrequencyPenalty_ !== null && this.dialogFrequencyPenalty_ !== undefined && this.dialogFrequencyPenalty_ !== '' ? { frequency_penalty: this.dialogFrequencyPenalty_ } : {}),
++            ...(this.dialogPresencePenalty_ !== null && this.dialogPresencePenalty_ !== undefined && this.dialogPresencePenalty_ !== '' ? { presence_penalty: this.dialogPresencePenalty_ } : {}),
 +          },
 +          updatedAt: now,
 +        };
@@ -833,6 +877,10 @@ index 0000000000000..80e988de4d595
 +        modelConfig: {
 +          contextWindow: this.dialogContextWindow_,
 +          temperature: this.dialogTemperature_,
++          ...(this.dialogTopP_ !== null && this.dialogTopP_ !== undefined && this.dialogTopP_ !== '' ? { top_p: this.dialogTopP_ } : {}),
++          ...(this.dialogTopK_ !== null && this.dialogTopK_ !== undefined && this.dialogTopK_ !== '' ? { top_k: this.dialogTopK_ } : {}),
++          ...(this.dialogFrequencyPenalty_ !== null && this.dialogFrequencyPenalty_ !== undefined && this.dialogFrequencyPenalty_ !== '' ? { frequency_penalty: this.dialogFrequencyPenalty_ } : {}),
++          ...(this.dialogPresencePenalty_ !== null && this.dialogPresencePenalty_ !== undefined && this.dialogPresencePenalty_ !== '' ? { presence_penalty: this.dialogPresencePenalty_ } : {}),
 +        },
 +        createdAt: now,
 +        updatedAt: now,
@@ -1023,7 +1071,11 @@ index 0000000000000..80e988de4d595
 +    this.set('dialogSupportsImages_', template.capabilities.supportsImages);
 +    this.set('dialogContextWindow_', template.modelConfig.contextWindow);
 +    this.set('dialogTemperature_', template.modelConfig.temperature);
-+    
++    this.set('dialogTopP_', template.modelConfig.top_p ?? null);
++    this.set('dialogTopK_', template.modelConfig.top_k ?? null);
++    this.set('dialogFrequencyPenalty_', template.modelConfig.frequency_penalty ?? null);
++    this.set('dialogPresencePenalty_', template.modelConfig.presence_penalty ?? null);
++
 +    // Update model suggestions (but don't call onProviderTypeChange_ as it would overwrite template values)
 +    this.updateModelSuggestions_();
 +    

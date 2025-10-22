@@ -912,13 +912,64 @@ index 0000000000000..6680e841cbb1e
 +
 +              <div class="form-group">
 +                <label class="form-label">Temperature (0-2)</label>
-+                <input type="number" 
++                <input type="number"
 +                       class="form-field"
 +                       value="{{dialogTemperature_::input}}"
 +                       min="0"
 +                       max="2"
 +                       step="0.1"
 +                       placeholder="0.7">
++              </div>
++            </div>
++
++            <div class="form-row">
++              <div class="form-group">
++                <label class="form-label">Top P (0-1)</label>
++                <input type="number"
++                       class="form-field"
++                       value="{{dialogTopP_::input}}"
++                       min="0"
++                       max="1"
++                       step="0.01"
++                       placeholder="Leave empty for default">
++                <div class="form-helper">Nucleus sampling parameter (optional)</div>
++              </div>
++
++              <div class="form-group">
++                <label class="form-label">Top K</label>
++                <input type="number"
++                       class="form-field"
++                       value="{{dialogTopK_::input}}"
++                       min="1"
++                       step="1"
++                       placeholder="Leave empty for default">
++                <div class="form-helper">Top-k sampling parameter (optional)</div>
++              </div>
++            </div>
++
++            <div class="form-row">
++              <div class="form-group">
++                <label class="form-label">Frequency Penalty (-2 to 2)</label>
++                <input type="number"
++                       class="form-field"
++                       value="{{dialogFrequencyPenalty_::input}}"
++                       min="-2"
++                       max="2"
++                       step="0.1"
++                       placeholder="Leave empty for default">
++                <div class="form-helper">Reduces repetition of tokens (optional)</div>
++              </div>
++
++              <div class="form-group">
++                <label class="form-label">Presence Penalty (-2 to 2)</label>
++                <input type="number"
++                       class="form-field"
++                       value="{{dialogPresencePenalty_::input}}"
++                       min="-2"
++                       max="2"
++                       step="0.1"
++                       placeholder="Leave empty for default">
++                <div class="form-helper">Encourages topic diversity (optional)</div>
 +              </div>
 +            </div>
 +          </div>
